@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const [html,css,js]=await Promise.all(['index.html','styles.css','app.js'].map(f=>readFile(f,'utf8')));
+for(const id of ['timetable','courseForm','earnedCredits','remainingCredits','requirementList']) assert.match(html,new RegExp(`id="${id}"`),`missing ${id}`);
+assert.match(html,/viewport/);
+assert.match(css,/@media\(max-width:520px\)/);
+assert.match(js,/localStorage\.setItem/);
+assert.match(js,/localStorage\.getItem/);
+assert.match(js,/crypto\.randomUUID/);
+assert.ok(!html.includes('http://'),'insecure resource found');
+console.log('Static checks passed');
