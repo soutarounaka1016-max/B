@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>単位コンパス</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">UNIVERSITY CREDIT PLANNER</p>
+      <h1>単位コンパス</h1>
+      <p class="subtitle">時間割と卒業単位を、ひとつの画面で。</p>
+    </div>
+    <button id="resetButton" class="ghost-button" type="button">初期化</button>
+  </header>
+
+  <main>
+    <section class="summary-grid" aria-label="単位の概要">
+      <article class="summary-card accent">
+        <span>取得済み</span><strong id="earnedCredits">0</strong><small>単位</small>
+      </article>
+      <article class="summary-card">
+        <span>履修中</span><strong id="activeCredits">0</strong><small>単位</small>
+      </article>
+      <article class="summary-card">
+        <span>卒業まで</span><strong id="remainingCredits">124</strong><small>単位</small>
+      </article>
+      <article class="summary-card progress-card">
+        <span>達成率</span><strong id="progressPercent">0%</strong>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </article>
+    </section>
+
+    <section class="panel requirements-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">GRADUATION REQUIREMENTS</p><h2>卒業要件</h2></div>
+        <label>必要単位 <input id="requiredTotal" type="number" min="1" max="300" value="124" /></label>
+      </div>
+      <div id="requirementList" class="requirement-list"></div>
+    </section>
+
+    <section class="panel timetable-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">WEEKLY TIMETABLE</p><h2>週間時間割</h2></div>
+        <button id="openCourseForm" class="primary-button" type="button">授業を追加</button>
+      </div>
+      <div class="timetable-scroll">
+        <div id="timetable" class="timetable" aria-label="週間時間割"></div>
+      </div>
+    </section>
+
+    <section class="panel courses-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">COURSE LIST</p><h2>授業一覧</h2></div>
+        <select id="courseFilter" aria-label="授業の絞り込み">
+          <option value="all">すべて</option><option value="active">履修中</option><option value="earned">取得済み</option>
+        </select>
+      </div>
+      <div id="courseList" class="course-list"></div>
+    </section>
+  </main>
+
+  <dialog id="courseDialog">
+    <form id="courseForm" method="dialog">
+      <div class="dialog-header"><h2 id="dialogTitle">授業を追加</h2><button id="closeDialog" type="button" aria-label="閉じる">×</button></div>
+      <input id="courseId" type="hidden" />
+      <label>授業名<input id="courseName" required maxlength="40" placeholder="例：線形代数学" /></label>
+      <div class="form-grid">
+        <label>曜日<select id="courseDay"><option>月</option><option>火</option><option>水</option><option>木</option><option>金</option><option>土</option></select></label>
+        <label>時限<select id="coursePeriod"><option value="1">1限</option><option value="2">2限</option><option value="3">3限</option><option value="4">4限</option><option value="5">5限</option><option value="6">6限</option></select></label>
+        <label>単位数<input id="courseCredits" type="number" min="0.5" max="10" step="0.5" value="2" required /></label>
+        <label>区分<select id="courseCategory"><option value="専門">専門</option><option value="教養">教養</option><option value="語学">語学</option><option value="その他">その他</option></select></label>
+        <label>状態<select id="courseStatus"><option value="active">履修中</option><option value="earned">取得済み</option></select></label>
+        <label>教室<input id="courseRoom" maxlength="20" placeholder="例：工学部2号館" /></label>
+      </div>
+      <label>メモ<textarea id="courseMemo" rows="3" maxlength="120" placeholder="課題、試験、出席ルールなど"></textarea></label>
+      <div class="dialog-actions"><button id="deleteCourse" class="danger-button" type="button" hidden>削除</button><button class="primary-button" type="submit">保存</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
